@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LUMIÈRE — Beauty & Skincare</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Overlay -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Cart Popup -->
+<div class="cart-popup" id="cartPopup">
+  <div class="cart-header">
+    <div class="cart-title">Your Bag</div>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">Your bag is beautifully empty.</div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total"><span>Total</span><span id="cartTotal">Rp 0</span></div>
+    <button class="cart-checkout" onclick="showToast('Terima kasih! Pesanan sedang diproses 🌸')">Checkout</button>
+  </div>
+</div>
+
+<!-- Navigation -->
+<nav>
+  <div class="logo">LUMIÈ<span>RE</span></div>
+  <ul>
+    <li><a href="#products">Produk</a></li>
+    <li><a href="#video">Video</a></li>
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#contact">Kontak</a></li>
+  </ul>
+  <button class="nav-cart" onclick="openCart()">
+    🛍 Bag <span class="cart-count" id="cartCountBadge">0</span>
+  </button>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">✦ New Collection 2025</div>
+    <h1 class="hero-title">
+      Kecantikan<br/>yang <em>Alami</em><br/>& Mewah
+    </h1>
+    <p class="hero-desc">
+      Rangkaian skincare eksklusif yang diformulasikan dengan bahan-bahan premium untuk merawat dan mempercantik kulit Anda setiap hari.
+    </p>
+    <div class="hero-buttons">
+      <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Belanja Sekarang</button>
+      <button class="btn-outline" onclick="document.getElementById('video').scrollIntoView({behavior:'smooth'})">Lihat Video</button>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-image-frame">
+      <div class="hero-float-badge">
+        <div class="badge-label">Best Seller</div>
+        <div class="badge-value">Glow Serum</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<!-- Video Section -->
+<section class="video-section" id="video">
+  <div class="section-header">
+    <div class="section-eyebrow">✦ Campaign Video</div>
+    <h2 class="section-title" style="color:var(--cream)">Rasakan <em>Transformasinya</em></h2>
+  </div>
+  <div class="video-grid">
+    <div class="video-card">
+      <video src="https://www.w3schools.com/html/mov_bbb.mp4" muted loop playsinline id="vid1" style="height:420px;"></video>
+      <div class="video-overlay">
+        <div class="video-info">
+          <div class="video-tag">✦ Skincare Ritual</div>
+          <div class="video-title">Morning Glow Routine</div>
+        </div>
+      </div>
+      <div class="play-btn" onclick="toggleVideo('vid1', this)">
+        <svg width="14" height="16" viewBox="0 0 14 16" fill="white"><path d="M0 0l14 8L0 16V0z"/></svg>
+      </div>
+    </div>
+    <div class="video-card-right">
+      <div class="video-card video-card-sm">
+        <video src="https://www.w3schools.com/html/movie.mp4" muted loop playsinline id="vid2" style="height:196px;width:100%;object-fit:cover;"></video>
+        <div class="video-overlay">
+          <div class="video-info">
+            <div class="video-tag">✦ Tutorial</div>
+            <div class="video-title-sm">Night Repair Serum</div>
+          </div>
+        </div>
+        <div class="play-btn" onclick="toggleVideo('vid2', this)">
+          <svg width="12" height="14" viewBox="0 0 14 16" fill="white"><path d="M0 0l14 8L0 16V0z"/></svg>
+        </div>
+      </div>
+      <div class="video-card video-card-sm">
+        <video src="https://www.w3schools.com/html/mov_bbb.mp4" muted loop playsinline id="vid3" style="height:196px;width:100%;object-fit:cover;object-position:top;"></video>
+        <div class="video-overlay">
+          <div class="video-info">
+            <div class="video-tag">✦ Bestseller</div>
+            <div class="video-title-sm">Hydra-Glow Moisturizer</div>
+          </div>
+        </div>
+        <div class="play-btn" onclick="toggleVideo('vid3', this)">
+          <svg width="12" height="14" viewBox="0 0 14 16" fill="white"><path d="M0 0l14 8L0 16V0z"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Products Section -->
+<section class="products-section" id="products">
+  <div class="section-header">
+    <div class="section-eyebrow">✦ Koleksi Premium</div>
+    <h2 class="section-title">Produk <em>Pilihan</em> Kami</h2>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials-section" id="about">
+  <div class="section-header">
+    <div class="section-eyebrow">✦ Ulasan Pelanggan</div>
+    <h2 class="section-title">Mereka <em>Menyukainya</em></h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <p class="testimonial-text">Kulitku jadi lebih cerah dan lembab sejak memakai Glow Serum dari Lumière. Produknya benar-benar luar biasa, aku tidak akan berhenti memakainya!</p>
+      <div class="testimonial-author">
+        <img src="https://i.pravatar.cc/100?img=47" class="author-avatar" alt=""/>
+        <div><div class="author-name">Siti Rahayu</div><div class="author-role">Jakarta • Verified Buyer</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <p class="testimonial-text">Texture-nya ringan tapi hasilnya terasa sejak pemakaian pertama. Night Cream ini benar-benar membantu kulitku pulih dari polusi kota setiap harinya.</p>
+      <div class="testimonial-author">
+        <img src="https://i.pravatar.cc/100?img=25" class="author-avatar" alt=""/>
+        <div><div class="author-name">Dewi Pratiwi</div><div class="author-role">Surabaya • Verified Buyer</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <p class="testimonial-text">Investasi terbaik untuk kulit! Sunscreen dari Lumière tidak hanya melindungi tapi juga membuat makeup tahan lama. Wajib ada di tas!</p>
+      <div class="testimonial-author">
+        <img src="https://i.pravatar.cc/100?img=32" class="author-avatar" alt=""/>
+        <div><div class="author-name">Ayu Lestari</div><div class="author-role">Bali • Verified Buyer</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="newsletter-section" id="contact">
+  <div class="section-eyebrow" style="color:var(--gold)">✦ Stay in Touch</div>
+  <h2 class="newsletter-title">Dapatkan Penawaran <em style="font-style:italic;color:var(--gold)">Eksklusif</em></h2>
+  <p class="newsletter-sub">Daftar newsletter dan dapatkan diskon 15% untuk pembelian pertama Anda.</p>
+  <div class="newsletter-form">
+    <input type="email" class="newsletter-input" placeholder="Email kamu..." id="emailInput"/>
+    <button class="newsletter-btn" onclick="subscribeNewsletter()">Daftar</button>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">LUMIÈ<span style="color:var(--rose);font-style:italic">RE</span></div>
+      <p class="footer-desc">Kecantikan sejati dimulai dari perawatan yang tepat. Lumière hadir untuk menemani perjalanan kecantikan Anda setiap hari.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Produk</h4>
+      <ul>
+        <li><a href="#">Serum</a></li>
+        <li><a href="#">Moisturizer</a></li>
+        <li><a href="#">Sunscreen</a></li>
+        <li><a href="#">Eye Cream</a></li>
+        <li><a href="#">Toner</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Layanan</h4>
+      <ul>
+        <li><a href="#">Tentang Kami</a></li>
+        <li><a href="#">Blog Kecantikan</a></li>
+        <li><a href="#">Skin Quiz</a></li>
+        <li><a href="#">Konsultasi</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Bantuan</h4>
+      <ul>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Pengiriman</a></li>
+        <li><a href="#">Retur</a></li>
+        <li><a href="#">Hubungi Kami</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Lumière Beauty. All rights reserved.</div>
+    <div class="footer-social">
+      <a class="social-btn" href="#">ig</a>
+      <a class="social-btn" href="#">tt</a>
+      <a class="social-btn" href="#">yt</a>
+      <a class="social-btn" href="#">fb</a>
+    </div>
+  </div>
+</footer>
+<script src="js/script.js"></script>
+</body>
+</html>
